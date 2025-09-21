@@ -1,0 +1,698 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Module 3 Assignment: OWASP WebGoat - Website Information Gathering Re</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 3px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-block;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(128, 125, 120, 1);
+	fill: rgba(128, 125, 120, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(204, 121, 47, 1);
+	fill: rgba(204, 121, 47, 1);
+}
+.highlight-yellow {
+	color: rgba(195, 148, 67, 1);
+	fill: rgba(195, 148, 67, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(63, 126, 190, 1);
+	fill: rgba(63, 126, 190, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(179, 84, 136, 1);
+	fill: rgba(179, 84, 136, 1);
+}
+.highlight-red {
+	color: rgba(201, 85, 73, 1);
+	fill: rgba(201, 85, 73, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 111, 200, 0.09);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(128, 125, 120, 1);
+	fill: rgba(128, 125, 120, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(204, 121, 47, 1);
+	fill: rgba(204, 121, 47, 1);
+}
+.block-color-yellow {
+	color: rgba(195, 148, 67, 1);
+	fill: rgba(195, 148, 67, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(63, 126, 190, 1);
+	fill: rgba(63, 126, 190, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(179, 84, 136, 1);
+	fill: rgba(179, 84, 136, 1);
+}
+.block-color-red {
+	color: rgba(201, 85, 73, 1);
+	fill: rgba(201, 85, 73, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(232, 242, 250, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 99, 174, 0.172); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="27586abd-5c72-80bf-85e4-e2b4bce397f9" class="page sans"><header><img class="page-cover-image" src="https://images.unsplash.com/photo-1555209183-8facf96a4349?ixlib=rb-4.1.0&amp;q=85&amp;fm=jpg&amp;crop=entropy&amp;cs=srgb" style="object-position:center 50%"/><div class="page-header-icon page-header-icon-with-cover"><img class="icon" src="https://www.notion.so/icons/microscope_blue.svg"/></div><h1 class="page-title">Module 3 Assignment: OWASP WebGoat - Website Information Gathering Re</h1><p class="page-description"></p></header><div class="page-body"><h2 id="27586abd-5c72-8017-b355-da9a0e832499" class="">Website Name:</h2><p id="27586abd-5c72-8051-af66-f3c5b45f22be" class=""><a href="http://HackThisSite.org">HackThisSite.org</a></p><h2 id="27586abd-5c72-8029-99a9-e1ca4de6ac4b" class="">Website Overview:</h2><p id="27586abd-5c72-804f-978a-c28946cce53a" class=""><a href="http://HackThisSite.org">HackThisSite.org</a> হচ্ছে একটা ফ্রি, সেফ এবং লিগাল training ground যেখানে হ্যাকাররা তাদের ethical hacking স্কিল টেস্ট এবং ডেভেলপ করতে পারে।</p><h2 id="27586abd-5c72-8035-9054-f3d4bc639e80" class="">Domain Summary</h2><table id="27586abd-5c72-80c9-9524-c9f9aec4e089" class="simple-table"><thead class="simple-table-header"><tr id="27586abd-5c72-8076-9a73-f3e7de5fe796"><th id="Vllp" class="simple-table-header-color simple-table-header" style="width:219px">ক্ষেত্র</th><th id="i;Ii" class="simple-table-header-color simple-table-header" style="width:482px">মান</th></tr></thead><tbody><tr id="27586abd-5c72-807c-831a-f1d4d8939f74"><td id="Vllp" class="" style="width:219px">Domain</td><td id="i;Ii" class="" style="width:482px"><strong>hackthissite.org</strong></td></tr><tr id="27586abd-5c72-803f-af48-faff5c42f7d5"><td id="Vllp" class="" style="width:219px">Status</td><td id="i;Ii" class="" style="width:482px">client delete prohibited, client transfer prohibited</td></tr><tr id="27586abd-5c72-80c7-9016-e3fa4380fcdf"><td id="Vllp" class="" style="width:219px">Registered On</td><td id="i;Ii" class="" style="width:482px">2003-08-10</td></tr><tr id="27586abd-5c72-8083-83b9-c6630cadca67"><td id="Vllp" class="" style="width:219px">Updated On</td><td id="i;Ii" class="" style="width:482px">2025-07-15</td></tr><tr id="27586abd-5c72-80ed-9627-d4c14f738e30"><td id="Vllp" class="" style="width:219px">Expires On</td><td id="i;Ii" class="" style="width:482px">2026-08-10</td></tr></tbody></table><h2 id="27586abd-5c72-8077-b0a0-d2776b4d627d" class="">Name Servers</h2><ul id="27586abd-5c72-8079-b707-e4b1713e913a" class="bulleted-list"><li style="list-style-type:disc">c.ns.buddyns.com</li></ul><ul id="27586abd-5c72-8040-98b1-c3b4d06e6984" class="bulleted-list"><li style="list-style-type:disc">f.ns.buddyns.com</li></ul><ul id="27586abd-5c72-8065-be64-edfdc9d0159f" class="bulleted-list"><li style="list-style-type:disc">g.ns.buddyns.com</li></ul><ul id="27586abd-5c72-808b-902a-ee20ae02228a" class="bulleted-list"><li style="list-style-type:disc">h.ns.buddyns.com</li></ul><ul id="27586abd-5c72-8004-9205-f9ac056c1cc7" class="bulleted-list"><li style="list-style-type:disc">j.ns.buddyns.com</li></ul><h2 id="27586abd-5c72-804d-bde1-ebf37999307e" class="">Registrar</h2><table id="27586abd-5c72-80c4-9a54-f68357eb0f8f" class="simple-table"><thead class="simple-table-header"><tr id="27586abd-5c72-8025-8950-d604c27709c3"><th id="yA|g" class="simple-table-header-color simple-table-header" style="width:235px">ক্ষেত্র</th><th id="vvd@" class="simple-table-header-color simple-table-header" style="width:384.0749969482422px">মান</th></tr></thead><tbody><tr id="27586abd-5c72-80c0-b291-ec389f4dc580"><td id="yA|g" class="" style="width:235px">Registrar</td><td id="vvd@" class="" style="width:384.0749969482422px">Porkbun LLC</td></tr><tr id="27586abd-5c72-80cd-849d-f6e0fd708d0b"><td id="yA|g" class="" style="width:235px">IANA ID</td><td id="vvd@" class="" style="width:384.0749969482422px">1861</td></tr><tr id="27586abd-5c72-8019-acd1-e20d59055c47"><td id="yA|g" class="" style="width:235px">Abuse Email</td><td id="vvd@" class="" style="width:384.0749969482422px">abuse@porkbun.com</td></tr><tr id="27586abd-5c72-80d9-a9de-d34fceb3dfb9"><td id="yA|g" class="" style="width:235px">Abuse Phone</td><td id="vvd@" class="" style="width:384.0749969482422px">+1.8557675286</td></tr></tbody></table><h2 id="27586abd-5c72-80b0-ab20-e54562e89043" class="">Contacts (Privacy-protected)</h2><h3 id="27586abd-5c72-8051-bf19-fed91fe1610a" class="">Registrant / Administrative / Technical / Billing</h3><table id="27586abd-5c72-80e7-b507-c106927f245d" class="simple-table"><thead class="simple-table-header"><tr id="27586abd-5c72-8071-9039-d36d7c58c8bd"><th id="J:ps" class="simple-table-header-color simple-table-header" style="width:267px">ক্ষেত্র</th><th id="\Fzj" class="simple-table-header-color simple-table-header" style="width:587px">মান</th></tr></thead><tbody><tr id="27586abd-5c72-803a-9408-f91482ab9dbf"><td id="J:ps" class="" style="width:267px">Name / Organization</td><td id="\Fzj" class="" style="width:587px">Whois Privacy / Private by Design, LLC</td></tr><tr id="27586abd-5c72-8079-bf4f-d1cd698d21ce"><td id="J:ps" class="" style="width:267px">Address</td><td id="\Fzj" class="" style="width:587px">500 Westover Dr #9816, Sanford, NC, 27330, US</td></tr><tr id="27586abd-5c72-809b-ae25-f9aa61f4e1a6"><td id="J:ps" class="" style="width:267px">Phone</td><td id="\Fzj" class="" style="width:587px">+1.9712666028</td></tr><tr id="27586abd-5c72-8021-a63c-d014af064b6b"><td id="J:ps" class="" style="width:267px">Contact Email / Link</td><td id="\Fzj" class="" style="width:587px"><a href="https://porkbun.com/whois/contact/admin/hackthissite.org">https://porkbun.com/whois/contact/admin/hackthissite.org</a></td></tr></tbody></table><h2 id="27586abd-5c72-8092-a83e-d582592f5067" class="">Domain HTTPS Report:-</h2><h2 id="27586abd-5c72-80f4-8ea7-f45bdb18b44e" class="">Leaf Certificate (Primary)</h2><table id="27586abd-5c72-8076-80e5-d8247e05a281" class="simple-table"><thead class="simple-table-header"><tr id="27586abd-5c72-8047-92eb-c685c3b2100f"><th id="@yAf" class="simple-table-header-color simple-table-header" style="width:260px">Field</th><th id="?Nla" class="simple-table-header-color simple-table-header" style="width:691px">Value</th></tr></thead><tbody><tr id="27586abd-5c72-8054-bb00-ed777593ba14"><td id="@yAf" class="" style="width:260px">Common Name</td><td id="?Nla" class="" style="width:691px"><strong>hackthisjogneh42n5o7gbzrewxee3vyu6ex37ukyvdw6jm66npakiyd.onion</strong></td></tr><tr id="27586abd-5c72-80c8-9e86-f9450060a595"><td id="@yAf" class="" style="width:260px">Issuer</td><td id="?Nla" class="" style="width:691px">HARICA DV TLS RSA</td></tr><tr id="27586abd-5c72-80cb-ae1f-f5cdf4e682e5"><td id="@yAf" class="" style="width:260px">Valid From</td><td id="?Nla" class="" style="width:691px">2025-03-24</td></tr><tr id="27586abd-5c72-80ef-a3cc-ed4a7863e0d3"><td id="@yAf" class="" style="width:260px">Valid To</td><td id="?Nla" class="" style="width:691px">2026-03-24</td></tr><tr id="27586abd-5c72-800d-9ff0-cd3ab76de5ef"><td id="@yAf" class="" style="width:260px">Validity Length</td><td id="?Nla" class="" style="width:691px">6 months</td></tr><tr id="27586abd-5c72-80d1-b4e5-c07215669ad5"><td id="@yAf" class="" style="width:260px">Serial</td><td id="?Nla" class="" style="width:691px">74AC45616EB680CFA581D48ACEBC6239</td></tr><tr id="27586abd-5c72-8054-a65d-d16127d9147d"><td id="@yAf" class="" style="width:260px">Signature Algorithm</td><td id="?Nla" class="" style="width:691px">sha256RSA</td></tr></tbody></table><hr id="27586abd-5c72-801b-ad63-c7e0374a2312"/><h2 id="27586abd-5c72-805c-bf00-eeec8b6f0252" class="">Intermediate Certificate 1</h2><table id="27586abd-5c72-800d-a45f-f42742505dac" class="simple-table"><thead class="simple-table-header"><tr id="27586abd-5c72-804b-9172-d946710928af"><th id="bppF" class="simple-table-header-color simple-table-header" style="width:235px">Field</th><th id="]l]J" class="simple-table-header-color simple-table-header" style="width:747px">Value</th></tr></thead><tbody><tr id="27586abd-5c72-8021-9530-ff1b1daf2ca1"><td id="bppF" class="" style="width:235px">Common Name</td><td id="]l]J" class="" style="width:747px">HARICA DV TLS RSA</td></tr><tr id="27586abd-5c72-8052-ba4c-e3435f6c62c4"><td id="bppF" class="" style="width:235px">Issuer</td><td id="]l]J" class="" style="width:747px">HARICA TLS RSA Root CA 2021</td></tr><tr id="27586abd-5c72-807b-946c-f90debe905a2"><td id="bppF" class="" style="width:235px">Valid From</td><td id="]l]J" class="" style="width:747px">2021-03-19</td></tr><tr id="27586abd-5c72-802b-8100-c705f9094f34"><td id="bppF" class="" style="width:235px">Valid To</td><td id="]l]J" class="" style="width:747px">2036-03-15</td></tr><tr id="27586abd-5c72-808d-8ce1-d8adee12c672"><td id="bppF" class="" style="width:235px">Validity Length</td><td id="]l]J" class="" style="width:747px">Expires Never (Root lifetime)</td></tr><tr id="27586abd-5c72-8086-9baf-d9ee5d55d486"><td id="bppF" class="" style="width:235px">Serial</td><td id="]l]J" class="" style="width:747px">155B81B85DB6C69A4B1E76F348B0705C</td></tr><tr id="27586abd-5c72-80f9-9cdb-ff1aa7abc8ad"><td id="bppF" class="" style="width:235px">Signature Algorithm</td><td id="]l]J" class="" style="width:747px">sha256RSA</td></tr><tr id="27586abd-5c72-803a-8470-e7f7422c1752"><td id="bppF" class="" style="width:235px">Organization</td><td id="]l]J" class="" style="width:747px">Hellenic Academic and Research Institutions CA</td></tr><tr id="27586abd-5c72-8043-b1df-cafadd4290da"><td id="bppF" class="" style="width:235px">Location</td><td id="]l]J" class="" style="width:747px">GR</td></tr></tbody></table><hr id="27586abd-5c72-8010-b3ce-dbdd4a751ca6"/><h2 id="27586abd-5c72-80c5-b24e-d947c10c07db" class="">Intermediate Certificate 2</h2><table id="27586abd-5c72-80fe-b914-c6995c9194d3" class="simple-table"><thead class="simple-table-header"><tr id="27586abd-5c72-8057-bd48-fe4462378b62"><th id=";?Dm" class="simple-table-header-color simple-table-header" style="width:257px">Field</th><th id="CnIm" class="simple-table-header-color simple-table-header" style="width:720px">Value</th></tr></thead><tbody><tr id="27586abd-5c72-8019-98c5-d4d378d9eaac"><td id=";?Dm" class="" style="width:257px">Common Name</td><td id="CnIm" class="" style="width:720px">HARICA TLS RSA Root CA 2021</td></tr><tr id="27586abd-5c72-804b-a8d7-dd40f616ce9e"><td id=";?Dm" class="" style="width:257px">Issuer</td><td id="CnIm" class="" style="width:720px">Hellenic Academic and Research Institutions RootCA 2015</td></tr><tr id="27586abd-5c72-8074-8bb5-f33b904e2aee"><td id=";?Dm" class="" style="width:257px">Valid From</td><td id="CnIm" class="" style="width:720px">2021-09-02</td></tr><tr id="27586abd-5c72-80cd-9e62-df41a42ce3da"><td id=";?Dm" class="" style="width:257px">Valid To</td><td id="CnIm" class="" style="width:720px">2029-08-31</td></tr><tr id="27586abd-5c72-8099-b26b-eb58a43e5630"><td id=";?Dm" class="" style="width:257px">Validity Length</td><td id="CnIm" class="" style="width:720px">~8 years</td></tr><tr id="27586abd-5c72-80d8-bc50-d6573d32fb33"><td id=";?Dm" class="" style="width:257px">Serial</td><td id="CnIm" class="" style="width:720px">2A6086D4D4DE45C95E4B98FBBF2FBF26</td></tr><tr id="27586abd-5c72-8062-80d7-d41245c87963"><td id=";?Dm" class="" style="width:257px">Signature Algorithm</td><td id="CnIm" class="" style="width:720px">sha256RSA</td></tr><tr id="27586abd-5c72-8071-9af8-f81546146624"><td id=";?Dm" class="" style="width:257px">Organization</td><td id="CnIm" class="" style="width:720px">Hellenic Academic and Research Institutions CA</td></tr><tr id="27586abd-5c72-800f-aceb-dcfa048e950c"><td id=";?Dm" class="" style="width:257px">Location</td><td id="CnIm" class="" style="width:720px">GR</td></tr></tbody></table><hr id="27586abd-5c72-801d-8b6c-f0fede0645b5"/><h2 id="27586abd-5c72-80d8-94d5-e467fdefd019" class="">Root Certificate</h2><table id="27586abd-5c72-801f-b7bc-c851a722bb80" class="simple-table"><thead class="simple-table-header"><tr id="27586abd-5c72-80d5-9a50-e4245fc26d8c"><th id="iIlO" class="simple-table-header-color simple-table-header" style="width:232px">Field</th><th id="d|Z&gt;" class="simple-table-header-color simple-table-header" style="width:715px">Value</th></tr></thead><tbody><tr id="27586abd-5c72-80cf-92a9-f56d3664ba96"><td id="iIlO" class="" style="width:232px">Common Name</td><td id="d|Z&gt;" class="" style="width:715px">Hellenic Academic and Research Institutions RootCA 2015</td></tr><tr id="27586abd-5c72-8032-a004-e9390c67ee67"><td id="iIlO" class="" style="width:232px">Issuer</td><td id="d|Z&gt;" class="" style="width:715px">Self-signed (Root)</td></tr><tr id="27586abd-5c72-8004-a5e1-d7471b98fe29"><td id="iIlO" class="" style="width:232px">Valid From</td><td id="d|Z&gt;" class="" style="width:715px">2015-07-07</td></tr><tr id="27586abd-5c72-80c7-9d46-f7237541c25d"><td id="iIlO" class="" style="width:232px">Valid To</td><td id="d|Z&gt;" class="" style="width:715px">2040-06-30</td></tr><tr id="27586abd-5c72-80e5-ab51-cbab9de47b97"><td id="iIlO" class="" style="width:232px">Validity Length</td><td id="d|Z&gt;" class="" style="width:715px">Expires Never (Root lifetime)</td></tr><tr id="27586abd-5c72-803c-a9f2-ee244ff57ee3"><td id="iIlO" class="" style="width:232px">Serial</td><td id="d|Z&gt;" class="" style="width:715px">00</td></tr><tr id="27586abd-5c72-802c-9ad2-ccfce130456e"><td id="iIlO" class="" style="width:232px">Signature Algorithm</td><td id="d|Z&gt;" class="" style="width:715px">sha256RSA</td></tr><tr id="27586abd-5c72-804e-8aa9-ef89e2e8ffef"><td id="iIlO" class="" style="width:232px">Organization</td><td id="d|Z&gt;" class="" style="width:715px">Hellenic Academic and Research Institutions Cert. Authority</td></tr><tr id="27586abd-5c72-80b9-814a-cd32d808053f"><td id="iIlO" class="" style="width:232px">Location</td><td id="d|Z&gt;" class="" style="width:715px">Athens, GR</td></tr></tbody></table><p id="27586abd-5c72-80b7-ac7b-e43cdacf6568" class="">
+</p><h2 id="27586abd-5c72-80af-84aa-c2b917e0acd3" class="">Subdomain Report:- </h2><p id="27586abd-5c72-80f0-a770-dc5853b61af7" class="">
+</p><div id="27586abd-5c72-804e-bcfd-ec95ff44c76c" class="collection-content"><h4 class="collection-title"></h4><table class="collection-content"><thead><tr><th><span class="icon property-icon"><div data-testid="/icons/link_gray.svg" style="width:14px;height:14px;flex-shrink:0;transform:scale(1.2);mask:url(/icons/link_gray.svg?mode=light) no-repeat center;-webkit-mask:url(/icons/link_gray.svg?mode=light) no-repeat center;background-color:rgba(142, 139, 134, 1);fill:rgba(142, 139, 134, 1)"></div></span>Subdomain</th><th><span class="icon property-icon"><div data-testid="/icons/description_gray.svg" style="width:14px;height:14px;flex-shrink:0;transform:scale(1.2);mask:url(/icons/description_gray.svg?mode=light) no-repeat center;-webkit-mask:url(/icons/description_gray.svg?mode=light) no-repeat center;background-color:rgba(142, 139, 134, 1);fill:rgba(142, 139, 134, 1)"></div></span>IP</th><th><span class="icon property-icon"><div data-testid="/icons/font_gray.svg" style="width:14px;height:14px;flex-shrink:0;transform:scale(1.2);mask:url(/icons/font_gray.svg?mode=light) no-repeat center;-webkit-mask:url(/icons/font_gray.svg?mode=light) no-repeat center;background-color:rgba(142, 139, 134, 1);fill:rgba(142, 139, 134, 1)"></div></span>Cloudflare</th><th><span class="icon property-icon"><div data-testid="/icons/attachment_gray.svg" style="width:14px;height:14px;flex-shrink:0;transform:scale(1.2);mask:url(/icons/attachment_gray.svg?mode=light) no-repeat center;-webkit-mask:url(/icons/attachment_gray.svg?mode=light) no-repeat center;background-color:rgba(142, 139, 134, 1);fill:rgba(142, 139, 134, 1)"></div></span>Files</th></tr></thead><tbody><tr id="27586abd-5c72-80c8-b4c4-e010a1de3c7f"><td class="cell-|gHu"><a href="ctf.hackthissite.org" class="url-value">ctf.hackthissite.org</a></td><td class="cell-FW|z"><a href="https://subdomainfinder.c99.nl/geoip/185.199.108.153">185.199.108.153</a></td><td class="cell-title"><a href="https://www.notion.so/27586abd5c7280c8b4c4e010a1de3c7f?pvs=21">Untitled</a></td><td class="cell-fCb^"><span style="margin-inline-end:6px"><a href="https://subdomainfinder.c99.nl/assets/cloudflare_off.png"><img style="width:20px;max-height:24px" src="https://subdomainfinder.c99.nl/assets/cloudflare_off.png" alt="https://subdomainfinder.c99.nl/assets/cloudflare_off.png"/></a></span></td></tr><tr id="27586abd-5c72-8061-8e3e-e25e11bf40b1"><td class="cell-|gHu"><a href="h5ai.hackthissite.org" class="url-value">h5ai.hackthissite.org</a></td><td class="cell-FW|z"><a href="https://subdomainfinder.c99.nl/geoip/185.199.108.153">185.199.108.153</a></td><td class="cell-title"><a href="https://www.notion.so/27586abd5c7280618e3ee25e11bf40b1?pvs=21">Untitled</a></td><td class="cell-fCb^"><span style="margin-inline-end:6px"><a href="https://subdomainfinder.c99.nl/assets/cloudflare_off.png"><img style="width:20px;max-height:24px" src="https://subdomainfinder.c99.nl/assets/cloudflare_off.png" alt="https://subdomainfinder.c99.nl/assets/cloudflare_off.png"/></a></span></td></tr><tr id="27586abd-5c72-8094-b311-f226b54882a3"><td class="cell-|gHu"><a href="irc-wolf.hackthissite.org" class="url-value">irc-wolf.hackthissite.org</a></td><td class="cell-FW|z"><a href="https://subdomainfinder.c99.nl/geoip/185.24.222.13">185.24.222.13</a></td><td class="cell-title"><a href="https://www.notion.so/27586abd5c728094b311f226b54882a3?pvs=21">Untitled</a></td><td class="cell-fCb^"><span style="margin-inline-end:6px"><a href="https://subdomainfinder.c99.nl/assets/cloudflare_off.png"><img style="width:20px;max-height:24px" src="https://subdomainfinder.c99.nl/assets/cloudflare_off.png" alt="https://subdomainfinder.c99.nl/assets/cloudflare_off.png"/></a></span></td></tr><tr id="27586abd-5c72-80ea-a4ce-cfc56952bc5f"><td class="cell-|gHu"><a href="irc.hackthissite.org" class="url-value">irc.hackthissite.org</a></td><td class="cell-FW|z"><a href="https://subdomainfinder.c99.nl/geoip/185.24.222.13">185.24.222.13</a></td><td class="cell-title"><a href="https://www.notion.so/27586abd5c7280eaa4cecfc56952bc5f?pvs=21">Untitled</a></td><td class="cell-fCb^"><span style="margin-inline-end:6px"><a href="https://subdomainfinder.c99.nl/assets/cloudflare_off.png"><img style="width:20px;max-height:24px" src="https://subdomainfinder.c99.nl/assets/cloudflare_off.png" alt="https://subdomainfinder.c99.nl/assets/cloudflare_off.png"/></a></span></td></tr><tr id="27586abd-5c72-80b3-8f92-c0a8faeeebf4"><td class="cell-|gHu"><a href="lille.irc.hackthissite.org" class="url-value">lille.irc.hackthissite.org</a></td><td class="cell-FW|z"><a href="https://subdomainfinder.c99.nl/geoip/137.74.187.152">137.74.187.152</a></td><td class="cell-title"><a href="https://www.notion.so/27586abd5c7280b38f92c0a8faeeebf4?pvs=21">Untitled</a></td><td class="cell-fCb^"><span style="margin-inline-end:6px"><a href="https://subdomainfinder.c99.nl/assets/cloudflare_off.png"><img style="width:20px;max-height:24px" src="https://subdomainfinder.c99.nl/assets/cloudflare_off.png" alt="https://subdomainfinder.c99.nl/assets/cloudflare_off.png"/></a></span></td></tr><tr id="27586abd-5c72-80a2-bb59-d7bf7219d134"><td class="cell-|gHu"><a href="status.hackthissite.org" class="url-value">status.hackthissite.org</a></td><td class="cell-FW|z"><a href="https://subdomainfinder.c99.nl/geoip/89.106.200.1">89.106.200.1</a></td><td class="cell-title"><a href="https://www.notion.so/27586abd5c7280a2bb59d7bf7219d134?pvs=21">Untitled</a></td><td class="cell-fCb^"><span style="margin-inline-end:6px"><a href="https://subdomainfinder.c99.nl/assets/cloudflare_off.png"><img style="width:20px;max-height:24px" src="https://subdomainfinder.c99.nl/assets/cloudflare_off.png" alt="https://subdomainfinder.c99.nl/assets/cloudflare_off.png"/></a></span></td></tr><tr id="27586abd-5c72-80ea-bc9b-ebfe55f3d12c"><td class="cell-|gHu"><a href="wolf.irc.hackthissite.org" class="url-value">wolf.irc.hackthissite.org</a></td><td class="cell-FW|z"><a href="https://subdomainfinder.c99.nl/geoip/185.24.222.13">185.24.222.13</a></td><td class="cell-title"><a href="https://www.notion.so/27586abd5c7280eabc9bebfe55f3d12c?pvs=21">Untitled</a></td><td class="cell-fCb^"><span style="margin-inline-end:6px"><a href="https://subdomainfinder.c99.nl/assets/cloudflare_off.png"><img style="width:20px;max-height:24px" src="https://subdomainfinder.c99.nl/assets/cloudflare_off.png" alt="https://subdomainfinder.c99.nl/assets/cloudflare_off.png"/></a></span></td></tr><tr id="27586abd-5c72-8057-ab7c-e15aa73f37bb"><td class="cell-|gHu"><a href="www.hackthissite.org" class="url-value">www.hackthissite.org</a></td><td class="cell-FW|z"><a href="https://subdomainfinder.c99.nl/geoip/137.74.187.100">137.74.187.100</a></td><td class="cell-title"><a href="https://www.notion.so/27586abd5c728057ab7ce15aa73f37bb?pvs=21">Untitled</a></td><td class="cell-fCb^"><span style="margin-inline-end:6px"><a href="https://subdomainfinder.c99.nl/assets/cloudflare_off.png"><img style="width:20px;max-height:24px" src="https://subdomainfinder.c99.nl/assets/cloudflare_off.png" alt="https://subdomainfinder.c99.nl/assets/cloudflare_off.png"/></a></span></td></tr><tr id="27586abd-5c72-80a0-820d-ec3345680c0e"><td class="cell-|gHu"><a href="www.irc.hackthissite.org" class="url-value">www.irc.hackthissite.org</a></td><td class="cell-FW|z"><a href="https://subdomainfinder.c99.nl/geoip/137.74.187.153">137.74.187.153</a></td><td class="cell-title"><a href="https://www.notion.so/27586abd5c7280a0820dec3345680c0e?pvs=21">Untitled</a></td><td class="cell-fCb^"><span style="margin-inline-end:6px"><a href="https://subdomainfinder.c99.nl/assets/cloudflare_off.png"><img style="width:20px;max-height:24px" src="https://subdomainfinder.c99.nl/assets/cloudflare_off.png" alt="https://subdomainfinder.c99.nl/assets/cloudflare_off.png"/></a></span></td></tr><tr id="27586abd-5c72-8025-b8db-c23505ddc831"><td class="cell-|gHu"><a href="irc-ipv6.hackthissite.org" class="url-value">irc-ipv6.hackthissite.org</a></td><td class="cell-FW|z"><a href="https://subdomainfinder.c99.nl/geoip/none">none</a></td><td class="cell-title"><a href="https://www.notion.so/27586abd5c728025b8dbc23505ddc831?pvs=21">Untitled</a></td><td class="cell-fCb^"><span style="margin-inline-end:6px"><a href="https://subdomainfinder.c99.nl/assets/cloudflare_off.png"><img style="width:20px;max-height:24px" src="https://subdomainfinder.c99.nl/assets/cloudflare_off.png" alt="https://subdomainfinder.c99.nl/assets/cloudflare_off.png"/></a></span></td></tr><tr id="27586abd-5c72-80ce-aec4-dc17fcdb427a"><td class="cell-|gHu"><a href="irc-v6.hackthissite.org" class="url-value">irc-v6.hackthissite.org</a></td><td class="cell-FW|z"><a href="https://subdomainfinder.c99.nl/geoip/none">none</a></td><td class="cell-title"><a href="https://www.notion.so/27586abd5c7280ceaec4dc17fcdb427a?pvs=21">Untitled</a></td><td class="cell-fCb^"><span style="margin-inline-end:6px"><a href="https://subdomainfinder.c99.nl/assets/cloudflare_off.png"><img style="width:20px;max-height:24px" src="https://subdomainfinder.c99.nl/assets/cloudflare_off.png" alt="https://subdomainfinder.c99.nl/assets/cloudflare_off.png"/></a></span></td></tr><tr id="27586abd-5c72-8000-8ada-ee04b732a423"><td class="cell-|gHu"><a href="lille.irc-v6.hackthissite.org" class="url-value">lille.irc-v6.hackthissite.org</a></td><td class="cell-FW|z"><a href="https://subdomainfinder.c99.nl/geoip/none">none</a></td><td class="cell-title"><a href="https://www.notion.so/27586abd5c7280008adaee04b732a423?pvs=21">Untitled</a></td><td class="cell-fCb^"><span style="margin-inline-end:6px"><a href="https://subdomainfinder.c99.nl/assets/cloudflare_off.png"><img style="width:20px;max-height:24px" src="https://subdomainfinder.c99.nl/assets/cloudflare_off.png" alt="https://subdomainfinder.c99.nl/assets/cloudflare_off.png"/></a></span></td></tr><tr id="27586abd-5c72-8018-8439-cfa35aa1bca9"><td class="cell-|gHu"><a href="mail.hackthissite.org" class="url-value">mail.hackthissite.org</a></td><td class="cell-FW|z"><a href="https://subdomainfinder.c99.nl/geoip/none">none</a></td><td class="cell-title"><a href="https://www.notion.so/27586abd5c7280188439cfa35aa1bca9?pvs=21">Untitled</a></td><td class="cell-fCb^"><span style="margin-inline-end:6px"><a href="https://subdomainfinder.c99.nl/assets/cloudflare_off.png"><img style="width:20px;max-height:24px" src="https://subdomainfinder.c99.nl/assets/cloudflare_off.png" alt="https://subdomainfinder.c99.nl/assets/cloudflare_off.png"/></a></span></td></tr><tr id="27586abd-5c72-8028-8d6e-c689f156b2ff"><td class="cell-|gHu"><a href="mta-sts.hackthissite.org" class="url-value">mta-sts.hackthissite.org</a></td><td class="cell-FW|z"><a href="https://subdomainfinder.c99.nl/geoip/none">none</a></td><td class="cell-title"><a href="https://www.notion.so/27586abd5c7280288d6ec689f156b2ff?pvs=21">Untitled</a></td><td class="cell-fCb^"><span style="margin-inline-end:6px"><a href="https://subdomainfinder.c99.nl/assets/cloudflare_off.png"><img style="width:20px;max-height:24px" src="https://subdomainfinder.c99.nl/assets/cloudflare_off.png" alt="https://subdomainfinder.c99.nl/assets/cloudflare_off.png"/></a></span></td></tr><tr id="27586abd-5c72-8003-8aee-e8e5160e03f5"><td class="cell-|gHu"><a href="new-irc.hackthissite.org" class="url-value">new-irc.hackthissite.org</a></td><td class="cell-FW|z"><a href="https://subdomainfinder.c99.nl/geoip/none">none</a></td><td class="cell-title"><a href="https://www.notion.so/27586abd5c7280038aeee8e5160e03f5?pvs=21">Untitled</a></td><td class="cell-fCb^"><span style="margin-inline-end:6px"><a href="https://subdomainfinder.c99.nl/assets/cloudflare_off.png"><img style="width:20px;max-height:24px" src="https://subdomainfinder.c99.nl/assets/cloudflare_off.png" alt="https://subdomainfinder.c99.nl/assets/cloudflare_off.png"/></a></span></td></tr><tr id="27586abd-5c72-80a7-b7ea-f44c7061eddb"><td class="cell-|gHu"><a href="status-new.hackthissite.org" class="url-value">status-new.hackthissite.org</a></td><td class="cell-FW|z"><a href="https://subdomainfinder.c99.nl/geoip/none">none</a></td><td class="cell-title"><a href="https://www.notion.so/27586abd5c7280a7b7eaf44c7061eddb?pvs=21">Untitled</a></td><td class="cell-fCb^"><span style="margin-inline-end:6px"><a href="https://subdomainfinder.c99.nl/assets/cloudflare_off.png"><img style="width:20px;max-height:24px" src="https://subdomainfinder.c99.nl/assets/cloudflare_off.png" alt="https://subdomainfinder.c99.nl/assets/cloudflare_off.png"/></a></span></td></tr><tr id="27586abd-5c72-8045-a64d-e371b8d4ee78"><td class="cell-|gHu"><a href="wolf.irc-v6.hackthissite.org" class="url-value">wolf.irc-v6.hackthissite.org</a></td><td class="cell-FW|z"><a href="https://subdomainfinder.c99.nl/geoip/none">none</a></td><td class="cell-title"><a href="https://www.notion.so/27586abd5c728045a64de371b8d4ee78?pvs=21">Untitled</a></td><td class="cell-fCb^"><span style="margin-inline-end:6px"><a href="https://subdomainfinder.c99.nl/assets/cloudflare_off.png"><img style="width:20px;max-height:24px" src="https://subdomainfinder.c99.nl/assets/cloudflare_off.png" alt="https://subdomainfinder.c99.nl/assets/cloudflare_off.png"/></a></span></td></tr></tbody></table><br/><br/></div><figure id="27586abd-5c72-8052-828e-e17128c30d48" class="image"><a href="Screenshot_2025-09-21_230409.png"><img style="width:709.9874877929688px" src="Screenshot_2025-09-21_230409.png"/></a></figure><h2 id="27586abd-5c72-8011-92d4-d152970d500d" class="">DNS Checker Reoprt:- </h2><p id="27586abd-5c72-8043-a935-e5b1a7ec19df" class="">A Records :</p><p id="27586abd-5c72-8047-aae3-cce57a3127cb" class="">[0] Name : <a href="http://hackthissite.org/">hackthissite.org/</a> | ttl: 3600 | ip: 137.74.187.102<br/>[1] Name : <a href="http://hackthissite.org/">hackthissite.org/</a> | ttl: 3600 | ip: 137.74.187.104<br/>[2] Name : <a href="http://hackthissite.org/">hackthissite.org/</a> | ttl: 3600 | ip: 137.74.187.103<br/>[3] Name : <a href="http://hackthissite.org/">hackthissite.org/</a> | ttl: 3600 | ip: 137.74.187.100<br/>[4] Name : <a href="http://hackthissite.org/">hackthissite.org/</a> | ttl: 3600 | ip: 137.74.187.101</p><hr id="27586abd-5c72-8053-9557-cb7b3ee240f0"/><hr id="27586abd-5c72-80f3-b4d9-c7d1968c6db7"/><p id="27586abd-5c72-8071-b6a6-c74e4c308397" class="">MX Records :</p><p id="27586abd-5c72-809d-b6c7-d199e7267443" class="">[0] Name : <a href="http://hackthissite.org/">hackthissite.org/</a> | ttl: 3600 | ip: 142.250.102.26 | mx: <a href="http://aspmx4.googlemail.com/">aspmx4.googlemail.com</a>. | preference: 30<br/>[1] Name : <a href="http://hackthissite.org/">hackthissite.org/</a> | ttl: 3600 | ip: 173.194.76.26 | mx: <a href="http://aspmx3.googlemail.com/">aspmx3.googlemail.com</a>. | preference: 30<br/>[2] Name : <a href="http://hackthissite.org/">hackthissite.org/</a> | ttl: 3600 | ip: 192.178.156.26 | mx: <a href="http://aspmx5.googlemail.com/">aspmx5.googlemail.com</a>. | preference: 30<br/>[3] Name : <a href="http://hackthissite.org/">hackthissite.org/</a> | ttl: 3600 | ip: 172.253.116.26 | mx: <a href="http://aspmx2.googlemail.com/">aspmx2.googlemail.com</a>. | preference: 30<br/>[4] Name : <a href="http://hackthissite.org/">hackthissite.org/</a> | ttl: 3600 | ip: 142.251.111.26 | mx: <a href="http://aspmx.l.google.com/">aspmx.l.google.com</a>. | preference: 10<br/>[5] Name : <a href="http://hackthissite.org/">hackthissite.org/</a> | ttl: 3600 | ip: 172.253.116.26 | mx: <a href="http://alt1.aspmx.l.google.com/">alt1.aspmx.l.google.com</a>. | preference: 20<br/>[6] Name : <a href="http://hackthissite.org/">hackthissite.org/</a> | ttl: 3600 | ip: 173.194.76.27 | mx: <a href="http://alt2.aspmx.l.google.com/">alt2.aspmx.l.google.com</a>. | preference: 20</p><hr id="27586abd-5c72-80de-9cf5-cc070cb4e81b"/><p id="27586abd-5c72-80ef-b57f-fd0cb7870508" class="">NS Records :</p><p id="27586abd-5c72-80a9-a0bb-ea6c3c033723" class="">[0] Name : <a href="http://hackthissite.org/">hackthissite.org/</a> | ttl: 3600 | value: <a href="http://h.ns.buddyns.com/">h.ns.buddyns.com</a>.<br/>[1] Name : <a href="http://hackthissite.org/">hackthissite.org/</a> | ttl: 3600 | value: <a href="http://c.ns.buddyns.com/">c.ns.buddyns.com</a>.<br/>[2] Name : <a href="http://hackthissite.org/">hackthissite.org/</a> | ttl: 3600 | value: <a href="http://j.ns.buddyns.com/">j.ns.buddyns.com</a>.<br/>[3] Name : <a href="http://hackthissite.org/">hackthissite.org/</a> | ttl: 3600 | value: <a href="http://g.ns.buddyns.com/">g.ns.buddyns.com</a>.<br/>[4] Name : <a href="http://hackthissite.org/">hackthissite.org/</a> | ttl: 3600 | value: <a href="http://f.ns.buddyns.com/">f.ns.buddyns.com</a>.</p><hr id="27586abd-5c72-80ef-adc8-c978edb54da3"/><hr id="27586abd-5c72-80fa-af57-e3368e6499cc"/><p id="27586abd-5c72-80e2-b4a8-fcff656bc523" class="">SOA Records :</p><p id="27586abd-5c72-80b3-8a18-eacc3ea25c3c" class="">[0] Name : <a href="http://hackthissite.org/">hackthissite.org/</a> | ttl: 3600 | mname: <a href="http://c.ns.buddyns.com/">c.ns.buddyns.com</a>. | rname: <a href="http://admin.hackthissite.org/">admin.hackthissite.org</a>. | serial: 2025032501 | refresh: 3600 | retry: 900 | expire: 1209600</p><hr id="27586abd-5c72-802c-8968-f992ac11850a"/><p id="27586abd-5c72-806a-9432-ef2d8efc5e13" class="">TXT Records :</p><p id="27586abd-5c72-80ad-840f-d227bf42d086" class="">[0] Name : <a href="http://hackthissite.org/">hackthissite.org/</a> | ttl: &quot;3600&quot; | value: &quot;Harica-PM9RrLqWMFZXTJCoEoK&quot;<br/>[1] Name : <a href="http://hackthissite.org/">hackthissite.org/</a> | ttl: &quot;3600&quot; | value: &quot;t-verify=e3f12c9c23e2e475563590326df31a12&quot;<br/>[2] Name : <a href="http://hackthissite.org/">hackthissite.org/</a> | ttl: &quot;3600&quot; | value: &quot;v=spf1 a mx ip4:137.74.187.96 ip4:137.74.187.97 ip4:137.74.187.98 a:mail.hackthissite.org include:aspmx.googlemail.com include:spf.hackmail.org -all&quot;</p><hr id="27586abd-5c72-8033-8269-f8baa3f6ed06"/><p id="27586abd-5c72-8031-96b0-dd3c23128d69" class="">CAA Records :</p><p id="27586abd-5c72-806d-aab3-c5dea50d00e3" class="">[0] Name : <a href="http://hackthissite.org/">hackthissite.org/</a> | ttl: 3600 | value: 0 issuewild <a href="http://sectigo.com/">sectigo.com</a><br/>[1] Name : <a href="http://hackthissite.org/">hackthissite.org/</a> | ttl: 3600 | value: 0 issue <a href="http://letsencrypt.org/">letsencrypt.org</a><br/>[2] Name : <a href="http://hackthissite.org/">hackthissite.org/</a> | ttl: 3600 | value: 0 issue <a href="http://sectigo.com/">sectigo.com</a><br/>[3] Name : <a href="http://hackthissite.org/">hackthissite.org/</a> | ttl: 3600 | value: 0 iodef <a href="mailto:admin@hackthissite.org">mailto:admin@hackthissite.org</a><br/>[4] Name : <a href="http://hackthissite.org/">hackthissite.org/</a> | ttl: 3600 | value: 0 issuewild <a href="http://letsencrypt.org/">letsencrypt.org</a><br/>[5] Name : <a href="http://hackthissite.org/">hackthissite.org/</a> | ttl: 3600 | value: 0 issuewild <a href="http://harica.gr/">harica.gr</a><br/>[6] Name : <a href="http://hackthissite.org/">hackthissite.org/</a> | ttl: 3600 | value: 0 issue <a href="http://harica.gr/">harica.gr</a></p><p id="27586abd-5c72-805c-a4b8-e15dc01cadca" class="">
+</p><h2 id="27586abd-5c72-8041-ae70-ca6b6d874163" class="">SSL Server Report:-</h2><h1 id="27586abd-5c72-8037-bf4d-d6455be76c8f" class=""><strong>SSL Report: hackthissite.org</strong></h1><p id="27586abd-5c72-8052-87c3-fe25b5c4ea0a" class=""><strong>Assessed on:</strong>  Sun, 21 Sep 2025 16:46:00 UTC | <a href="https://www.ssllabs.com/ssltest/hide.html?d=hackthissite.org">Hide</a> | <a href="https://www.ssllabs.com/ssltest/analyze.html?d=hackthissite.org&amp;clearCache=on">Clear cache</a></p><p id="27586abd-5c72-8036-8ec0-c2ddde357fc3" class=""><strong><a href="https://www.ssllabs.com/ssltest/index.html">Scan Another &gt;&gt;</a></strong></p><table id="27586abd-5c72-808e-b119-c7c031ee7fee" class="simple-table"><thead class="simple-table-header"><tr id="27586abd-5c72-8058-a117-f21919fc2f43"><th id="S&gt;hM" class="simple-table-header-color simple-table-header" style="width:66px">No</th><th id="&gt;X\=" class="simple-table-header-color simple-table-header" style="width:260.6000061035156px">Server</th><th id="&gt;`tH" class="simple-table-header-color simple-table-header" style="width:417.6000061035156px">Test time</th><th id="orC|" class="simple-table-header-color simple-table-header" style="width:134.01250457763672px">Grade</th></tr></thead><tbody><tr id="27586abd-5c72-80e7-8f13-f6d4c3ad2e69"><td id="S&gt;hM" class="" style="width:66px">1</td><td id="&gt;X\=" class="" style="width:260.6000061035156px"><strong><a href="https://www.ssllabs.com/ssltest/analyze.html?d=hackthissite.org&amp;s=137.74.187.104">137.74.187.104</a></strong>hackthissite.orgReady</td><td id="&gt;`tH" class="" style="width:417.6000061035156px">Sun, 21 Sep 2025 16:36:00 UTC<strong>Duration:</strong> 120.754 sec</td><td id="orC|" class="" style="width:134.01250457763672px"><strong>A-</strong></td></tr><tr id="27586abd-5c72-80ac-8814-e4fc881e2110"><td id="S&gt;hM" class="" style="width:66px">2</td><td id="&gt;X\=" class="" style="width:260.6000061035156px"><strong><a href="https://www.ssllabs.com/ssltest/analyze.html?d=hackthissite.org&amp;s=137.74.187.102">137.74.187.102</a></strong>hackthissite.orgReady</td><td id="&gt;`tH" class="" style="width:417.6000061035156px">Sun, 21 Sep 2025 16:38:01 UTC<strong>Duration:</strong> 118.113 sec</td><td id="orC|" class="" style="width:134.01250457763672px"><strong>A-</strong></td></tr><tr id="27586abd-5c72-8077-a95c-c31f2da57bfc"><td id="S&gt;hM" class="" style="width:66px">3</td><td id="&gt;X\=" class="" style="width:260.6000061035156px"><strong><a href="https://www.ssllabs.com/ssltest/analyze.html?d=hackthissite.org&amp;s=137.74.187.103">137.74.187.103</a></strong>hackthissite.orgReady</td><td id="&gt;`tH" class="" style="width:417.6000061035156px">Sun, 21 Sep 2025 16:39:59 UTC<strong>Duration:</strong> 117.774 sec</td><td id="orC|" class="" style="width:134.01250457763672px"><strong>A-</strong></td></tr><tr id="27586abd-5c72-802a-ad1c-c6d449d24bdb"><td id="S&gt;hM" class="" style="width:66px">4</td><td id="&gt;X\=" class="" style="width:260.6000061035156px"><strong><a href="https://www.ssllabs.com/ssltest/analyze.html?d=hackthissite.org&amp;s=137.74.187.100">137.74.187.100</a></strong>hackthissite.orgReady</td><td id="&gt;`tH" class="" style="width:417.6000061035156px">Sun, 21 Sep 2025 16:41:57 UTC<strong>Duration:</strong> 126.22 sec</td><td id="orC|" class="" style="width:134.01250457763672px"><strong>A-</strong></td></tr><tr id="27586abd-5c72-8075-a25f-d74ac134adc3"><td id="S&gt;hM" class="" style="width:66px">5</td><td id="&gt;X\=" class="" style="width:260.6000061035156px"><strong><a href="https://www.ssllabs.com/ssltest/analyze.html?d=hackthissite.org&amp;s=137.74.187.101">137.74.187.101</a></strong>hackthissite.orgReady</td><td id="&gt;`tH" class="" style="width:417.6000061035156px">Sun, 21 Sep 2025 16:44:03 UTC<strong>Duration:</strong> 116.792 sec</td><td id="orC|" class="" style="width:134.01250457763672px"><strong>A-</strong></td></tr></tbody></table><figure id="27586abd-5c72-804a-8006-d28ee11dd5c4" class="image"><a href="Screenshot_2025-09-21_225018.png"><img style="width:720px" src="Screenshot_2025-09-21_225018.png"/></a></figure><p id="27586abd-5c72-800a-8eb2-c54a8eddaab3" class="">
+</p><p id="27586abd-5c72-8010-88e7-c076cda47950" class="">
+</p><table id="27586abd-5c72-80be-ac53-de66aaba9811" class="simple-table"><thead class="simple-table-header"><tr id="27586abd-5c72-805d-b0b4-e8b1ebd403d4"><th id="lt~Y" class="simple-table-header-color simple-table-header" style="width:280px">উদ্দেশ্য (সংক্ষিপ্ত)</th><th id="=nAm" class="simple-table-header-color simple-table-header" style="width:676px">Google Dork</th></tr></thead><tbody><tr id="27586abd-5c72-80b1-9561-d2fcba244acb"><td id="lt~Y" class="" style="width:280px">ডোমেইন সব ইনডেক্সড পেজ</td><td id="=nAm" class="" style="width:676px"><code>site:example.com</code></td></tr><tr id="27586abd-5c72-8023-a35f-f81eb6ba86c3"><td id="lt~Y" class="" style="width:280px">সাবডোমেইন ইনডেক্সিং</td><td id="=nAm" class="" style="width:676px"><code>site:*.example.com</code></td></tr><tr id="27586abd-5c72-8047-a0df-df3df3c72c15"><td id="lt~Y" class="" style="width:280px">URL-এ <code>admin</code> থাকা পেজ</td><td id="=nAm" class="" style="width:676px"><code>site:example.com inurl:admin</code></td></tr><tr id="27586abd-5c72-808b-b581-dc71e82c1c50"><td id="lt~Y" class="" style="width:280px">পাবলিক API এন্ডপয়েন্ট</td><td id="=nAm" class="" style="width:676px"><code>site:example.com inurl:api</code></td></tr><tr id="27586abd-5c72-8092-bb1a-d513ccb7d33c"><td id="lt~Y" class="" style="width:280px">টাইটেলে <code>login</code> থাকা পেজ</td><td id="=nAm" class="" style="width:676px"><code>site:example.com intitle:&quot;login&quot;</code></td></tr><tr id="27586abd-5c72-80cb-b902-f03c85c6030b"><td id="lt~Y" class="" style="width:280px">URL-এ login/signin/admin থাকা</td><td id="=nAm" class="" style="width:676px"><code>site:example.com inurl:login OR inurl:signin OR inurl:admin</code></td></tr><tr id="27586abd-5c72-80a3-9fe4-d07ba64e4329"><td id="lt~Y" class="" style="width:280px">পিডিএফ ফাইল</td><td id="=nAm" class="" style="width:676px"><code>site:example.com filetype:pdf</code></td></tr><tr id="27586abd-5c72-80c8-8c62-dea481846838"><td id="lt~Y" class="" style="width:280px">অফিস ডকুমেন্ট (doc/xls)</td><td id="=nAm" class="" style="width:676px"><code>site:example.com filetype:doc OR filetype:docx OR filetype:xls OR filetype:xlsx</code></td></tr><tr id="27586abd-5c72-8063-94b4-cec2db0f91ab"><td id="lt~Y" class="" style="width:280px">ব্যাকআপ/ডাটাবেস/zip</td><td id="=nAm" class="" style="width:676px"><code>site:example.com filetype:sql OR filetype:bak OR filetype:zip</code></td></tr><tr id="27586abd-5c72-8090-bbcf-ea25ed372cdf"><td id="lt~Y" class="" style="width:280px">কনফিগ/<code>.env</code>/wp-config খোঁজ</td><td id="=nAm" class="" style="width:676px"><code>site:example.com inurl:config OR inurl:.env OR inurl:wp-config</code></td></tr><tr id="27586abd-5c72-80cd-afb2-e575817353db"><td id="lt~Y" class="" style="width:280px"><code>.env</code> এক্সটেনশন খোঁজ</td><td id="=nAm" class="" style="width:676px"><code>site:example.com ext:env</code></td></tr><tr id="27586abd-5c72-805d-a1b3-dfbb888e3e98"><td id="lt~Y" class="" style="width:280px">ডোমেইন-ভিত্তিক ইমেইল খোঁজ</td><td id="=nAm" class="" style="width:676px"><code>site:example.com &quot;@example.com&quot;</code></td></tr><tr id="27586abd-5c72-8068-a983-c13283efbd54"><td id="lt~Y" class="" style="width:280px">পাবলিক ইমেইল (gmail/yahoo)</td><td id="=nAm" class="" style="width:676px"><code>site:example.com intext:&quot;@gmail.com&quot; OR intext:&quot;@yahoo.com&quot;</code></td></tr><tr id="27586abd-5c72-800f-babe-cb9b08513529"><td id="lt~Y" class="" style="width:280px">“Powered by” টেক-স্ট্যাক শনাক্ত</td><td id="=nAm" class="" style="width:676px"><code>site:example.com &quot;Powered by&quot;</code></td></tr><tr id="27586abd-5c72-8087-bea2-ec3efb08ac5a"><td id="lt~Y" class="" style="width:280px">ডিরেক্টরি লিস্টিং খোঁজ</td><td id="=nAm" class="" style="width:676px"><code>site:example.com intitle:&quot;index of&quot;</code></td></tr><tr id="27586abd-5c72-807a-b78f-ee1bdf5a8c87"><td id="lt~Y" class="" style="width:280px">Google ক্যাশ দেখা</td><td id="=nAm" class="" style="width:676px"><code>cache:example.com</code></td></tr><tr id="27586abd-5c72-80e4-806d-cc88ba9a430d"><td id="lt~Y" class="" style="width:280px">robots.txt খোঁজা</td><td id="=nAm" class="" style="width:676px"><code>site:example.com inurl:robots.txt</code></td></tr><tr id="27586abd-5c72-8046-8a31-ec6ac3e54b17"><td id="lt~Y" class="" style="width:280px">sitemap.xml খোঁজা</td><td id="=nAm" class="" style="width:676px"><code>site:example.com inurl:sitemap.xml</code></td></tr><tr id="27586abd-5c72-80f8-8aaa-fcdaf6b1e1a6"><td id="lt~Y" class="" style="width:280px">ডিরেক্টরি ব্যাকআপ খোঁজা (অ্যাডভান্সড)</td><td id="=nAm" class="" style="width:676px">`site:example.com intitle:&quot;index of&quot; (password</td></tr><tr id="27586abd-5c72-8090-8a6a-c881c51456da"><td id="lt~Y" class="" style="width:280px">সাবডোমেইন আলাদা করে দেখা</td><td id="=nAm" class="" style="width:676px"><code>site:example.com -www.example.com</code></td></tr><tr id="27586abd-5c72-8071-aa9e-f13fef8f4f03"><td id="lt~Y" class="" style="width:280px">পাসওয়ার্ড/সিক্রেট টেক্সট খোঁজা</td><td id="=nAm" class="" style="width:676px"><code>site:example.com intext:&quot;password&quot; OR intext:&quot;pwd&quot; OR intext:&quot;secret&quot;</code></td></tr><tr id="27586abd-5c72-80b4-9afc-f260ddcd3e6e"><td id="lt~Y" class="" style="width:280px"><code>index of /</code> ও backup কম্বো</td><td id="=nAm" class="" style="width:676px"><code>site:example.com &quot;index of /&quot; &quot;backup&quot;</code></td></tr></tbody></table><figure id="27586abd-5c72-80d3-9049-e2ae33ac08b6" class="image"><a href="image.png"><img style="width:709.9750366210938px" src="image.png"/></a></figure><figure id="27586abd-5c72-8018-a85a-e14dd81d81bb" class="image"><a href="image%201.png"><img style="width:709.9874877929688px" src="image%201.png"/></a></figure><figure id="27586abd-5c72-8025-8c12-fa12bd93dace" class="image"><a href="image%202.png"><img style="width:709.9874877929688px" src="image%202.png"/></a></figure><figure id="27586abd-5c72-8074-93ab-c2c538abf3df" class="image"><a href="image%203.png"><img style="width:709.9874877929688px" src="image%203.png"/></a></figure><figure id="27586abd-5c72-80b7-96b8-f4c04c50e9fc" class="image"><a href="image%204.png"><img style="width:709.9750366210938px" src="image%204.png"/></a></figure><p id="27586abd-5c72-80bb-8f45-f17d147ef678" class="">
+</p><p id="27586abd-5c72-806d-a052-fb338e66f7a0" class="">
+</p><h1 id="27586abd-5c72-80a4-851a-fdca49db98c4" class="">NMap Practice:- </h1><ul id="27586abd-5c72-8052-b6db-d2500df36c26" class="bulleted-list"><li style="list-style-type:disc"><strong>কমান্ড:</strong> <code>nmap -sS hackthissite.org</code></li></ul><ul id="27586abd-5c72-8072-a50e-e00918d3161f" class="bulleted-list"><li style="list-style-type:disc"><strong>ব্যাখ্যা:</strong> এই কমান্ডটি দিয়ে ওয়েবসাইটটির কোন কোন পোর্ট খোলা আছে তা দ্রুত চেক করা হয়।</li></ul><ul id="27586abd-5c72-80fc-9988-c29ce0f81ccd" class="bulleted-list"><li style="list-style-type:disc"><strong>কমান্ড:</strong> <code>nmap -sV hackthissite.org</code></li></ul><ul id="27586abd-5c72-8043-b00e-f233caccda30" class="bulleted-list"><li style="list-style-type:disc"><strong>ব্যাখ্যা:</strong> এটা দিয়ে খোলা পোর্টগুলোতে কোন সফটওয়্যারের কোন ভার্সন চলছে তা বের করার চেষ্টা করা হয়।</li></ul><ul id="27586abd-5c72-8029-b24e-f42b9e04bd49" class="bulleted-list"><li style="list-style-type:disc"><strong>কমান্ড:</strong> <code>nmap -O hackthissite.org</code></li></ul><ul id="27586abd-5c72-8018-9b69-e3a2d71b7997" class="bulleted-list"><li style="list-style-type:disc"><strong>ব্যাখ্যা:</strong> এই কমান্ডটি ওয়েবসাইটটির সার্ভার কোন অপারেটিং সিস্টেম (যেমন Windows বা Linux) ব্যবহার করছে তা অনুমান করার চেষ্টা করে।</li></ul><ul id="27586abd-5c72-801b-baf3-f9382597d7dd" class="bulleted-list"><li style="list-style-type:disc"><strong>কমান্ড:</strong> <code>nmap -p 80,443 hackthissite.org</code></li></ul><ul id="27586abd-5c72-8094-9080-fba49550d2a9" class="bulleted-list"><li style="list-style-type:disc"><strong>ব্যাখ্যা:</strong> এটা শুধু নির্দিষ্ট দুটি পোর্ট (80 এবং 443), যেগুলো সাধারণত ওয়েবসাইটের জন্য ব্যবহার হয়, সেগুলো খোলা আছে কিনা তা পরীক্ষা করে।</li></ul><ul id="27586abd-5c72-8029-a2b7-da8cdee6fa9d" class="bulleted-list"><li style="list-style-type:disc"><strong>কমান্ড:</strong> <code>nmap -A hackthissite.org</code></li></ul><ul id="27586abd-5c72-8082-9f4b-ee1d039d1d9c" class="bulleted-list"><li style="list-style-type:disc"><strong>ব্যাখ্যা:</strong> এই কমান্ডটি অপারেটিং সিস্টেম, সার্ভিসের ভার্সন এবং আরও কিছু তথ্য একবারে বের করার জন্য ব্যবহার করা হয়।</li></ul><ul id="27586abd-5c72-8068-ab2b-df36f8869fdc" class="bulleted-list"><li style="list-style-type:disc"><strong>কমান্ড:</strong> <code>nmap -F hackthissite.org</code></li></ul><ul id="27586abd-5c72-8012-bdc7-e91f48f714c7" class="bulleted-list"><li style="list-style-type:disc"><strong>ব্যাখ্যা:</strong> এটা একটা &quot;Fast Scan&quot; যা শুধু সবচেয়ে বেশি ব্যবহৃত ১০০টি পোর্ট চেক করে সময় বাঁচায়।</li></ul><ul id="27586abd-5c72-8027-83ec-c9fc0f7771dc" class="bulleted-list"><li style="list-style-type:disc"><strong>কমান্ড:</strong> <code>nmap -sU hackthissite.org</code></li></ul><ul id="27586abd-5c72-802b-b0ff-dd9f7f68dc76" class="bulleted-list"><li style="list-style-type:disc"><strong>ব্যাখ্যা:</strong> এই কমান্ডটি দিয়ে সাধারণ TCP পোর্টের বদলে UDP পোর্টগুলো খোলা আছে কিনা তা চেক করা হয়।</li></ul><ul id="27586abd-5c72-804f-ae99-d07c612a1786" class="bulleted-list"><li style="list-style-type:disc"><strong>কমান্ড:</strong> <code>nmap --script=vuln hackthissite.org</code></li></ul><ul id="27586abd-5c72-806b-a637-e473199e272d" class="bulleted-list"><li style="list-style-type:disc"><strong>ব্যাখ্যা:</strong> এটা দিয়ে ওয়েবসাইটটিতে কোনো পরিচিত নিরাপত্তা ঝুঁকি বা দুর্বলতা আছে কিনা তা পরীক্ষা করা হয়।</li></ul><ul id="27586abd-5c72-808b-86f1-edca61221708" class="bulleted-list"><li style="list-style-type:disc"><strong>কমান্ড:</strong> <code>nmap -v hackthissite.org</code></li></ul><ul id="27586abd-5c72-8042-97bb-f3979bc949b5" class="bulleted-list"><li style="list-style-type:disc"><strong>ব্যাখ্যা:</strong> এই কমান্ডটি স্ক্যান চলার সময় কী কী কাজ হচ্ছে তার বিস্তারিত তথ্য দেখায়।</li></ul><ul id="27586abd-5c72-8072-a091-e197850a7f33" class="bulleted-list"><li style="list-style-type:disc"><strong>কমান্ড:</strong> <code>nmap -T4 hackthissite.org</code></li></ul><ul id="27586abd-5c72-800d-b3a8-f1213649c735" class="bulleted-list"><li style="list-style-type:disc"><strong>ব্যাখ্যা:</strong> এটা স্ক্যানটিকে স্বাভাবিকের চেয়ে দ্রুত গতিতে চালানোর জন্য ব্যবহার করা হয়।</li></ul><p id="27586abd-5c72-8080-8f29-fd4ced794864" class="">
+</p><p id="27586abd-5c72-80de-8cc4-d5db4c9beca4" class="">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
